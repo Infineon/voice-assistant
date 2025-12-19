@@ -1,6 +1,28 @@
 var searchData=
 [
-  ['feature_5fbuf_5fcnt_0',['feature_buf_cnt',['../structmtb__wwd__t.html#a9a60f3cb0686c7c2e629f09b345167c2',1,'mtb_wwd_t']]],
-  ['feature_5fobj_1',['feature_obj',['../structmtb__wwd__t.html#a3453311ed67bc6ae539ecd826254b863',1,'mtb_wwd_t']]],
-  ['features_2',['features',['../structmtb__wwd__nlu__buff__t.html#abde5a41f51db1995cdc5bac56c3472ca',1,'mtb_wwd_nlu_buff_t']]]
+  ['callback_0',['callback',['../structmtb__wwd__t.html#ac45bc4440d7255b1822e2b6f80ea1bb1',1,'mtb_wwd_t::callback'],['../structmtb__wwd__conf__t.html#af5efdd3ffc18f14d84bd01434bb4de7c',1,'mtb_wwd_conf_t::callback']]],
+  ['cb_5ffor_5fevent_1',['cb_for_event',['../structmtn__wwd__nlu__callback__setting__t.html#a8264f70f0555236b5fa6f39f024f044d',1,'mtn_wwd_nlu_callback_setting_t']]],
+  ['cb_5ffunction_2',['cb_function',['../structmtn__wwd__nlu__callback__setting__t.html#a8f44f396898b623019887d49809bd027',1,'mtn_wwd_nlu_callback_setting_t']]],
+  ['cmd_5fmodel_5fptr_3',['cmd_model_ptr',['../structmtb__wwd__nlu__config__t.html#a5aecec0ed9df4e7116e99d011ecdeebe',1,'mtb_wwd_nlu_config_t']]],
+  ['code_20snippet_201_3a_20initialize_20wwd_20and_20nlu_20middleware_4',['Code Snippet 1: Initialize WWD and NLU middleware',['../index.html#snip1',1,'']]],
+  ['code_20snippet_202_3a_20feed_20audio_20data_20to_20wwd_20and_20nlu_20middleware_5',['Code Snippet 2: Feed audio data to WWD and NLU middleware',['../index.html#snip2',1,'']]],
+  ['code_20snippet_203_3a_20how_20to_20get_20detected_20command_20string_6',['Code Snippet 3: How to get detected command string',['../index.html#snip3',1,'']]],
+  ['code_20snippets_7',['Code Snippets',['../index.html#section_code_snippet',1,'']]],
+  ['command_20string_8',['Code Snippet 3: How to get detected command string',['../index.html#snip3',1,'']]],
+  ['common_20api_9',['Voice Assistant Common API',['../group__va__common__api.html',1,'']]],
+  ['common_20enumerated_20types_10',['Voice Assistant Common Enumerated Types',['../group__va__common__enums.html',1,'']]],
+  ['common_20macros_11',['Voice Assistant Common Macros',['../group__va__common__macros.html',1,'']]],
+  ['common_20structures_12',['Voice Assistant Common Structures',['../group__va__common__structures.html',1,'']]],
+  ['common_20typedefs_13',['Voice Assistant Common Typedefs',['../group__va__common__typedefs.html',1,'']]],
+  ['config_5fheader_14',['CONFIG_HEADER',['../group__va__common__macros.html#ga47a8af0bc9ebeee911165d7bf8485a95',1,'mtb_wwd_nlu_common.h']]],
+  ['cy_5fcallback_5ft_15',['cy_callback_t',['../group__va__common__typedefs.html#gad7157be183c4a7f64552a6627f4235af',1,'mtb_wwd_nlu_common.h']]],
+  ['cy_5fnlu_5fcommand_5ftimeout_5fmax_16',['CY_NLU_COMMAND_TIMEOUT_MAX',['../group__nlu__macros.html#gaae054815faf81a8c79a85c74b3a0eac4',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fcommand_5ftimeout_5fmin_17',['CY_NLU_COMMAND_TIMEOUT_MIN',['../group__nlu__macros.html#ga87166765197faa844766eda0439eacd8',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fduration_5ffactor_5fmax_18',['CY_NLU_DURATION_FACTOR_MAX',['../group__nlu__macros.html#ga83f5cf78f116ae97184c29894d1a6b71',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fduration_5ffactor_5fmin_19',['CY_NLU_DURATION_FACTOR_MIN',['../group__nlu__macros.html#ga59f72360f41bd2b033c5dea2e4655452',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fintent_5findex_5fmin_20',['CY_NLU_INTENT_INDEX_MIN',['../group__nlu__macros.html#gafaf64877e6ece292d43c2c2d102fe21b',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fmax_21',['CY_NLU_NON_SPEECH_TIME_MAX',['../group__nlu__macros.html#gadb7e944fdecdd89af282b9b1d63604c8',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fmin_22',['CY_NLU_NON_SPEECH_TIME_MIN',['../group__nlu__macros.html#ga1f09b5e49c09a41bf5ff1a5b8b174c29',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fsensitivity_5fmax_23',['CY_NLU_SENSITIVITY_MAX',['../group__nlu__macros.html#ga71fa51804802011e9e3df735957fb72c',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fsensitivity_5fmin_24',['CY_NLU_SENSITIVITY_MIN',['../group__nlu__macros.html#ga6659df64072c408ceaaa4c3c9d17d586',1,'mtb_nlu.h']]]
 ];

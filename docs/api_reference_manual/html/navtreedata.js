@@ -25,20 +25,9 @@
 var NAVTREE =
 [
   [ "Wake word detection (WWD) and Natural language understanding (NLU) middleware library", "index.html", [
-    [ "Overview", "index.html", [
-      [ "Features", "index.html#section_features", null ],
-      [ "Supported platforms", "index.html#section_supported_platforms", null ],
-      [ "Supported toolchains", "index.html#section_supported_toolchains", null ],
-      [ "Dependent libraries", "index.html#section_dependencies", null ],
-      [ "Quick start", "index.html#section_integration", null ],
-      [ "Code Snippets", "index.html#section_code_snippet", [
-        [ "Code Snippet 1: Initialize WWD and NLU middleware", "index.html#snip1", null ],
-        [ "Code Snippet 2: Feed audio data to WWD and NLU middleware", "index.html#snip2", null ],
-        [ "Code Snippet 3: How to get detected command string", "index.html#snip3", null ]
-      ] ]
-    ] ],
-    [ "API Reference", "modules.html", "modules" ],
- 
+    [ "Overview", "index.html", "index" ],
+    [ "Topics", "topics.html", "topics" ],
+    
   ] ]
 ];
 
@@ -47,5 +36,6 @@ var NAVTREEINDEX =
 "annotated.html"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

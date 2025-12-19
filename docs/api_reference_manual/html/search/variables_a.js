@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['unit_5fidx_0',['unit_idx',['../structmtb__nlu__variable__t.html#affb65aff2b4ab9ce3b9d0b9ba73fd03a',1,'mtb_nlu_variable_t']]],
-  ['unit_5fphrase_5flist_1',['unit_phrase_list',['../structmtb__nlu__setup__array__t.html#a2cfca5ad3646e623486c1e9e703ea385',1,'mtb_nlu_setup_array_t']]],
-  ['unit_5fphrase_5fmap_5farray_2',['unit_phrase_map_array',['../structmtb__nlu__setup__array__t.html#af97612e5ae5c1454c3a55f60bd446b5e',1,'mtb_nlu_setup_array_t']]],
-  ['unit_5fphrase_5fmap_5farray_5fsizes_3',['unit_phrase_map_array_sizes',['../structmtb__nlu__setup__array__t.html#adf0d6fc37395d7a3e09d4975602df835',1,'mtb_nlu_setup_array_t']]]
+  ['sod_5fobj_0',['sod_obj',['../structmtb__va__common__t.html#a0d8510453643eaab5032ffb193c00073',1,'mtb_va_common_t']]],
+  ['sod_5fparams_1',['sod_params',['../structmtb__wwd__nlu__config__t.html#ab3927e3b04f093ff822200e6f75327e8',1,'mtb_wwd_nlu_config_t']]],
+  ['sodtrigcnt_2',['sodtrigcnt',['../structmtb__wwd__t.html#a876e958f51cf748f7a96bbeca082d9e2',1,'mtb_wwd_t']]]
 ];

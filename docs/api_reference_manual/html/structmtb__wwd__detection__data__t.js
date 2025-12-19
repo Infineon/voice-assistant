@@ -1,5 +1,5 @@
 var structmtb__wwd__detection__data__t =
 [
-    [ "ww_index", "structmtb__wwd__detection__data__t.html#a3cb2047f21121069b5a093e3741aef6d", null ],
-    [ "ww_text", "structmtb__wwd__detection__data__t.html#a589023dcc9f066c2f69c656b466edf4f", null ]
+    [ "ww_index", "structmtb__wwd__detection__data__t.html#aae7ce29e5b2a5383fb6f7e4aa02c23d2", null ],
+    [ "ww_text", "structmtb__wwd__detection__data__t.html#acedf23e204235773a88d769595d789b9", null ]
 ];

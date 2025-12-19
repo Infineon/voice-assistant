@@ -52,7 +52,7 @@ Applications using the voice assistant library must include:
 Voice-assistant library depends on the following libraries.
 
 - *audio-voice-core:*
-	  `mtb://audio-voice-core#latest-v1.X#$$ASSET_REPO$$/audio-voice-core/latest-v1.X`
+	  `mtb://audio-voice-core#latest-v1.X#$$ASSET_REPO$$/audio-voice-core/latest-v2.X`
 - *speech-onset-detection:* 
     `mtb://speech-onset-detection#latest-v1.X#$$ASSET_REPO$$/speech-onset-detection/latest-v1.X`
 - *ml-middleware:*
@@ -61,4 +61,6 @@ Voice-assistant library depends on the following libraries.
 ## Additional information
 
 - [ModusToolbox&trade; software environment, quick start guide, documentation, and videos](https://www.infineon.com/cms/en/design-support/tools/sdk/modustoolbox-software/)
+- [DEEPCRAFT™ Voice Assistant cloud tool](https://deepcraft.infineon.com/solutions/voice-assistant )
+- [PSoC™ Edge E84 Microcontrollers](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm/psoc-edge-e84)
 

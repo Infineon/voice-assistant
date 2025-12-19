@@ -1,0 +1,26 @@
+var group__va__common__macros =
+[
+    [ "PEAK_FRAME_OFFSET", "group__va__common__macros.html#ga3bea37ba10d94502b9e32fd72ff40cb7", null ],
+    [ "NPU_PRIORITY", "group__va__common__macros.html#ga80f86e29afd0d95e5c4ee1437bd3539e", null ],
+    [ "MERGE", "group__va__common__macros.html#ga196c93cb64824fe02471f65332ca70f3", null ],
+    [ "EXPAND_AND_MERGE", "group__va__common__macros.html#gad40f4c41f80162e91d4d3c8c21f000fe", null ],
+    [ "STR2", "group__va__common__macros.html#gac8a66a18d26209f0d893dbe246f6cc1f", null ],
+    [ "STR", "group__va__common__macros.html#ga18d295a837ac71add5578860b55e5502", null ],
+    [ "HEADER", "group__va__common__macros.html#gafda53fac764ee443bb6d83a244a2e246", null ],
+    [ "APP_HEADER", "group__va__common__macros.html#gae08bfafaae4f65d2c10783e4ff13e967", null ],
+    [ "CONFIG_HEADER", "group__va__common__macros.html#ga47a8af0bc9ebeee911165d7bf8485a95", null ],
+    [ "MTB_WWD_NLU_HEADER", "group__va__common__macros.html#ga15b440a5e2685344fbe730cc5797ddc2", null ],
+    [ "MTB_WWD_NLU_APP_HEADER", "group__va__common__macros.html#gaa05049732a1336bf2a3c2441df391861", null ],
+    [ "MTB_WWD_NLU_CONFIG_HEADER", "group__va__common__macros.html#ga9dad5193c1adc6fe05edc31a6f8583b9", null ],
+    [ "MTB_WWD_NLU_CONFIG_STRUCT", "group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c", null ],
+    [ "MTB_WWD_NLU_CONFIG_CALLBACK", "group__va__common__macros.html#ga26f722f85950faa6e0e1ca999914091e", null ],
+    [ "MTB_WWD_NLU_CONFIG_NUM_WAKE_WORD", "group__va__common__macros.html#ga1046a97bbdb9432f879a58e12e54d64a", null ],
+    [ "MTB_WWD_NLU_CONFIG_MAX_NUM_WAKE_WORD", "group__va__common__macros.html#gab248e514be5c0353948d900dadfa7fed", null ],
+    [ "MTB_WWD_NLU_CONFIG_EN_ALL_WAKE_WORD", "group__va__common__macros.html#gafbcb31424bde98a88ca9ea019943f087", null ],
+    [ "MTB_WWD_NLU_CONFIG_WAKE_WORD_STR", "group__va__common__macros.html#gab488a6569245f1b26b9cbcdd2486eab8", null ],
+    [ "MTB_NLU_INTENT_NAME_LIST", "group__va__common__macros.html#gaf77247841a5fc13536c726b261e42963", null ],
+    [ "MTB_NLU_VARIABLE_NAME_LIST", "group__va__common__macros.html#gad5204aa2414ce8210f4f4ca7160038e1", null ],
+    [ "MTB_NLU_VARIABLE_PHRASE_LIST", "group__va__common__macros.html#ga2d44fbe06917162a6169046de3fd7ced", null ],
+    [ "MTB_NLU_UNIT_PHRASE_LIST", "group__va__common__macros.html#ga3a23e2c7a536dcc6b4e6a9a4c7e9a7c6", null ],
+    [ "MTB_NLU_MAX_NUM_VARIABLES", "group__va__common__macros.html#gace9376172be68139dfb625dd2c70f825", null ]
+];

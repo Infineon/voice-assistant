@@ -1,5 +1,5 @@
 var structmtb__nlu__variable__t =
 [
-    [ "unit_idx", "structmtb__nlu__variable__t.html#affb65aff2b4ab9ce3b9d0b9ba73fd03a", null ],
-    [ "value", "structmtb__nlu__variable__t.html#ab2de4972819af5097a6cc76d7dcb4041", null ]
+    [ "value", "structmtb__nlu__variable__t.html#a7c30689c16cfdc19cbeaeedc085aeb66", null ],
+    [ "unit_idx", "structmtb__nlu__variable__t.html#a625ce1f15db8545974ed69c6b67d4c87", null ]
 ];

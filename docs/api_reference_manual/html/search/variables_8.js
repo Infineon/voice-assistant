@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pre_5fproc_5fhpf_5fobj_0',['pre_proc_hpf_obj',['../structmtb__wwd__t.html#a84141c643cb729d6c2bfa177cc0e3385',1,'mtb_wwd_t']]]
+  ['output_5fscores_0',['output_scores',['../structmtb__wwd__nlu__buff__t.html#a0ea7e0b9ee7334fbaff452c1ee19bfaa',1,'mtb_wwd_nlu_buff_t']]]
 ];
