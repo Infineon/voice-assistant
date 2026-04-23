@@ -260,6 +260,28 @@ cy_rslt_t mtb_wwd_process(mtb_wwd_t *wwd_obj, int16_t *mic_frame,
                           mtb_wwd_state_t *ww_state);
 
 /**
+ * \brief Resets wake word detection
+ *
+ * This function resets the Wake Word Detection module, clearing all internal
+ * states and buffers. It is used to reinitialize the WWD pipeline without
+ * fully deinitializing and reinitializing the module.
+ *
+ * \param[in,out] wwd_obj   : Pointer to WWD object.
+ * \param[in] config_obj    : Pointer to configuration structure. Only
+ *                            sod_params is accessed during reset.
+ * \return                  : MTB_VA_RSLT_SUCCESS - success
+ *                            MTB_VA_RSLT_INVALID_PARAM - invalid parameters
+ *                            MTB_VA_RSLT_IFX_RESET_ERROR - DFWW reset error
+ *
+ * \note This function can be called when restarting detection or after an error.
+ * \note The model is not reloaded, but all internal states are cleared.
+ *
+ * \ingroup wwd_functions
+ */
+cy_rslt_t mtb_wwd_reset_state(mtb_wwd_t *wwd_obj,
+                              mtb_wwd_nlu_config_t *config_obj);
+
+/**
  * @defgroup wwd_api Wake Word Detection (WWD) API
  * @brief API reference for WWD middleware.
  */

@@ -361,6 +361,25 @@ cy_rslt_t mtb_nlu_get_command(mtb_nlu_t *nlu_obj, char *commandtext);
 cy_rslt_t mtb_nlu_reset(mtb_nlu_t *nlu_obj);
 
 /**
+ * \brief Resets NLU detection state
+ *
+ * \param[in] nlu_obj       : Pointer to NLU object.
+ * \param[in] config_obj    : Pointer to configuration structure. Only
+ *                            sod_params is accessed during reset.
+ * \return                  : MTB_VA_RSLT_SUCCESS - success
+ *                            MTB_VA_RSLT_INVALID_PARAM - invalid parameters
+ *                            MTB_VA_RSLT_IFX_RESET_ERROR - component reset
+ * failed
+ *
+ * \note This function can be called when restarting detection or after an error.
+ * \note The model is not reloaded, but all internal states are cleared.
+ *
+ * \ingroup nlu_functions
+ */
+cy_rslt_t mtb_nlu_reset_state(mtb_nlu_t *nlu_obj,
+                              mtb_wwd_nlu_config_t *config_obj);
+
+/**
  * \brief Sets the command timeout for NLU detection
  *
  * \param[in] nlu_obj        : Pointer to NLU object.

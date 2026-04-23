@@ -471,3 +471,33 @@ cy_rslt_t mtb_wwd_process(mtb_wwd_t *wwd_obj, int16_t *mic_frame,
 
     return MTB_VA_RSLT_SUCCESS;
 }
+
+cy_rslt_t mtb_wwd_reset_state(mtb_wwd_t *wwd_obj,
+                              mtb_wwd_nlu_config_t *config_obj)
+{
+    uint32_t error_code = 0;
+
+    if (wwd_obj == NULL || config_obj == NULL)
+        return MTB_VA_RSLT_INVALID_PARAM;
+
+    CY_VA_PRINTF_TRACE("Reset WWD\r\n");
+
+    error_code = ifx_reset_dfww(wwd_obj->va_common_obj.dfww_obj);
+    if (error_code != IFX_SP_ENH_SUCCESS)
+    {
+        CY_VA_PRINTF_TRACE("Reset DFWW failed: %lu\r\n", error_code);
+        return MTB_VA_RSLT_IFX_RESET_ERROR;
+    }
+    
+    error_code = ifx_reset_itsi_wwd(wwd_obj, config_obj);
+    if (error_code != MTB_VA_RSLT_SUCCESS)
+    {
+        CY_VA_PRINTF_TRACE("Reset ITSI WWD failed: %lu\r\n", error_code);
+        return error_code;
+    }
+
+    /* Reset the shared NLU timer so that NLU does not start with a stale or
+     * already-expired timer after a WWD reset. */
+    va_timer_reset(&wwd_nlu_buff->nlu_timer);
+    return MTB_VA_RSLT_SUCCESS;
+}

@@ -21,8 +21,7 @@ var searchData=
   ['cy_5fnlu_5fduration_5ffactor_5fmax_18',['CY_NLU_DURATION_FACTOR_MAX',['../group__nlu__macros.html#ga83f5cf78f116ae97184c29894d1a6b71',1,'mtb_nlu.h']]],
   ['cy_5fnlu_5fduration_5ffactor_5fmin_19',['CY_NLU_DURATION_FACTOR_MIN',['../group__nlu__macros.html#ga59f72360f41bd2b033c5dea2e4655452',1,'mtb_nlu.h']]],
   ['cy_5fnlu_5fintent_5findex_5fmin_20',['CY_NLU_INTENT_INDEX_MIN',['../group__nlu__macros.html#gafaf64877e6ece292d43c2c2d102fe21b',1,'mtb_nlu.h']]],
-  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fmax_21',['CY_NLU_NON_SPEECH_TIME_MAX',['../group__nlu__macros.html#gadb7e944fdecdd89af282b9b1d63604c8',1,'mtb_nlu.h']]],
-  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fmin_22',['CY_NLU_NON_SPEECH_TIME_MIN',['../group__nlu__macros.html#ga1f09b5e49c09a41bf5ff1a5b8b174c29',1,'mtb_nlu.h']]],
-  ['cy_5fnlu_5fsensitivity_5fmax_23',['CY_NLU_SENSITIVITY_MAX',['../group__nlu__macros.html#ga71fa51804802011e9e3df735957fb72c',1,'mtb_nlu.h']]],
-  ['cy_5fnlu_5fsensitivity_5fmin_24',['CY_NLU_SENSITIVITY_MIN',['../group__nlu__macros.html#ga6659df64072c408ceaaa4c3c9d17d586',1,'mtb_nlu.h']]]
+  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fdefault_21',['CY_NLU_NON_SPEECH_TIME_DEFAULT',['../group__nlu__macros.html#gaa1504c71e8291adcc5a8f735dcf7259b',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fmax_22',['CY_NLU_NON_SPEECH_TIME_MAX',['../group__nlu__macros.html#gadb7e944fdecdd89af282b9b1d63604c8',1,'mtb_nlu.h']]],
+  ['cy_5fnlu_5fnon_5fspeech_5ftime_5fmin_23',['CY_NLU_NON_SPEECH_TIME_MIN',['../group__nlu__macros.html#ga1f09b5e49c09a41bf5ff1a5b8b174c29',1,'mtb_nlu.h']]]
 ];

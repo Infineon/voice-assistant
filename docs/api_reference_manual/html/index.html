@@ -17,6 +17,9 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen_style.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -31,6 +34,18 @@
    <div id="projectname">Wake word detection (WWD) and Natural language understanding (NLU) middleware library
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -43,15 +58,6 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 <script type="text/javascript">
 $(function() { codefold.init(); });
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','Search',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -110,7 +116,6 @@ Supported platforms</h1>
 <p>This library and its features are supported on the following Infineon platforms:</p><ul>
 <li>PSoC™ Edge E84 MCU</li>
 </ul>
-<p>More information on  <a href="https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm/psoc-edge-e84">PSoC™ Edge E84 Microcontrollers</a></p>
 <h1 class="doxsection"><a class="anchor" id="section_supported_toolchains"></a>
 Supported toolchains</h1>
 <ul>
@@ -119,21 +124,22 @@ Supported toolchains</h1>
 <h1 class="doxsection"><a class="anchor" id="section_dependencies"></a>
 Dependent libraries</h1>
 <p>The library depends on the following libraries:</p><ul>
-<li> <a href="https://github.com/infineon/audio-voice-core">Audio voice core library</a></li>
-<li> <a href="https://github.com/infineon/ml-middleware">ModusToolbox™ Machine Learning Middleware Library</a></li>
-<li> <a href="https://github.com/infineon/ml-tflite-micro">ML tflite mirco </a></li>
-<li> <a href="https://github.com/infineon/speech-onset-detection">Audio speech onset detection library</a></li>
+<li><a class="el" href="">Audio voice core </a></li>
+<li><a class="el" href="">ML middleware </a></li>
+<li><a class="el" href="">ML tflite mirco </a></li>
+<li><a class="el" href="">Speech onset detection </a></li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="section_integration"></a>
 Quick start</h1>
 <ul>
 <li>To use the middleware, include the below dependent libraries:<ul>
-<li> <a href="https://github.com/infineon/freertos">freertos</a></li>
-<li> <a href="https://github.com/infineon/connectivity-utilities">connectivity-utilities</a></li>
-<li> <a href="https://github.com/infineon/audio-voice-core">Audio voice core library</a></li>
-<li> <a href="https://github.com/infineon/ml-middleware">ModusToolbox™ Machine Learning Middleware Library</a></li>
-<li> <a href="https://github.com/infineon/ml-tflite-micro">ML tflite mirco </a></li>
-<li> <a href="https://github.com/infineon/speech-onset-detection">Audio speech onset detection library</a></li>
+<li><a class="el" href="">freertos </a></li>
+<li><a class="el" href="">connectivity-utilities </a></li>
+<li><a class="el" href="">audio-voice-core </a></li>
+<li><a class="el" href="">Audio voice core </a></li>
+<li><a class="el" href="">ML middleware </a></li>
+<li><a class="el" href="">ML tflite mirco </a></li>
+<li><a class="el" href="">Speech onset detection </a></li>
 </ul>
 </li>
 <li>Define the following defines in the application's makefile: <div class="fragment"><div class="line">DEFINES+=ENABLE_IFX_SOD ENABLE_IFX_PRE_PROCESS_HPF ENABLE_IFX_ITSI_WWD ENABLE_IFX_ITSI_CMD TF_LITE_STATIC_MEMORY</div>
@@ -147,231 +153,214 @@ Quick start</h1>
 Code Snippets</h1>
 <h2 class="doxsection"><a class="anchor" id="snip1"></a>
 Code Snippet 1: Initialize WWD and NLU middleware</h2>
-<p>This code snippet demonstrates how to initialize the middleware. </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;mtb_wwd_nlu_common.h&quot;</span></div>
+<p>This code snippet demonstrates how to initialize the middleware: </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;mtb_wwd_nlu_common.h&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;mtb_nlu.h&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;mtb_wwd.h&quot;</span> </div>
 <div class="line"> </div>
-<div class="line"><span class="comment">/* Error code definitions */</span></div>
-<div class="line"><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
+<div class="line"><span class="comment">// WWD and NLU mode definitions</span></div>
+<div class="line"><span class="preprocessor">#define WW_SINGLE_CMD   0   </span><span class="comment">// Wake word followed by single command</span></div>
+<div class="line"><span class="preprocessor">#define WW_MULTI_CMD    1   </span><span class="comment">// Wake word followed by multiple commands</span></div>
+<div class="line"><span class="preprocessor">#define WW_ONLY         2   </span><span class="comment">// Only wake word detection</span></div>
+<div class="line"><span class="preprocessor">#define CMD_ONLY        3   </span><span class="comment">// Only command (NLU) detection</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// run state definitions</span></div>
+<div class="line"><span class="preprocessor">#define ST_RUN_WWD      0   </span><span class="comment">// Wake word detection state</span></div>
+<div class="line"><span class="preprocessor">#define ST_RUN_NLU      1   </span><span class="comment">// Natural language understanding state</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Objects for WWD and NLU</span></div>
+<div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structmtb__wwd__t.html">mtb_wwd_t</a> wwd_obj;</div>
+<div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structmtb__nlu__t.html">mtb_nlu_t</a> nlu_obj;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// State variable</span></div>
+<div class="line">uint8_t detection_state;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Detection mode variable</span></div>
+<div class="line">uint8_t detection_mode;</div>
+<div class="line"> </div>
+<div class="line">int8_t init_wwd_nlu(uint8_t mode)</div>
 <div class="line">{</div>
-<div class="line">    VA_RSLT_SUCCESS = 0,</div>
-<div class="line">    VA_RSLT_FAIL = -1,</div>
-<div class="line">    VA_RSLT_INVALID_ARGUMENT = -2,</div>
-<div class="line">    VA_RSLT_LICENSE_ERROR = -3,</div>
-<div class="line">} va_rslt_t;</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">/* Voice-Assistant execution modes */</span></div>
-<div class="line"><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
-<div class="line">{</div>
-<div class="line">    VA_MODE_WW_SINGLE_CMD = 0,</div>
-<div class="line">    VA_MODE_WW_MULTI_CMD = 1,</div>
-<div class="line">    VA_MODE_WW_ONLY = 2,</div>
-<div class="line">    VA_MODE_CMD_ONLY = 3,</div>
-<div class="line">} va_mode_t;</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">/* Voice-Assistant states */</span></div>
-<div class="line"><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
-<div class="line">{</div>
-<div class="line">    VA_RUN_WWD = 0,</div>
-<div class="line">    VA_RUN_CMD = 1,</div>
-<div class="line">} va_run_state_t;</div>
-<div class="line"> </div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structmtb__wwd__t.html">mtb_wwd_t</a> va_wwd_obj;</div>
-<div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structmtb__nlu__t.html">mtb_nlu_t</a> va_nlu_obj;</div>
-<div class="line"><span class="keyword">static</span> va_mode_t va_mode = VA_MODE_WW_SINGLE_CMD;</div>
-<div class="line"><span class="keyword">static</span> va_run_state_t va_state = VA_RUN_WWD;</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">/* Initialize the voice assistant with the specified mode. */</span></div>
-<div class="line">va_rslt_t voice_assistant_init(va_mode_t mode)</div>
-<div class="line">{</div>
-<div class="line">    cy_rslt_t result;</div>
-<div class="line"> </div>
-<div class="line">    va_mode = mode;</div>
-<div class="line"> </div>
+<div class="line">    detection_mode = mode;   </div>
 <div class="line">    <span class="keywordflow">switch</span> (mode)</div>
 <div class="line">    {</div>
-<div class="line">        <span class="keywordflow">case</span> VA_MODE_WW_SINGLE_CMD:</div>
-<div class="line">        <span class="keywordflow">case</span> VA_MODE_WW_MULTI_CMD:</div>
-<div class="line">            result = <a class="code hl_function" href="group__wwd__functions.html#gaa6b9dba90d221f25d1c1d4d717218a32">mtb_wwd_init</a>(&amp;va_wwd_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
+<div class="line">        <span class="keywordflow">case</span> WW_SINGLE_CMD:</div>
+<div class="line">        <span class="keywordflow">case</span> WW_MULTI_CMD:</div>
+<div class="line">            <span class="comment">// Initialize WWD (wake word detection)</span></div>
+<div class="line">            result = <a class="code hl_function" href="group__wwd__functions.html#gaa6b9dba90d221f25d1c1d4d717218a32">mtb_wwd_init</a>(&amp;wwd_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
 <div class="line">            <span class="keywordflow">if</span> (result != CY_WWD_RSLT_SUCCESS)</div>
 <div class="line">            {</div>
-<div class="line">                <span class="keywordflow">return</span> VA_RSLT_FAIL;</div>
+<div class="line">                <span class="comment">// Return error if WWD init fails</span></div>
+<div class="line">                <span class="keywordflow">return</span> result; </div>
 <div class="line">            }</div>
-<div class="line">            result = <a class="code hl_function" href="group__nlu__functions.html#gabfa8cbde6d1c66eb381b0e7f18c0c6f2">mtb_nlu_init</a>(&amp;va_nlu_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
+<div class="line">            <span class="comment">// Initialize NLU (natural language understanding)</span></div>
+<div class="line">            result = <a class="code hl_function" href="group__nlu__functions.html#gabfa8cbde6d1c66eb381b0e7f18c0c6f2">mtb_nlu_init</a>(&amp;nlu_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
 <div class="line">            <span class="keywordflow">if</span> (result != CY_WWD_RSLT_SUCCESS)</div>
 <div class="line">            {</div>
-<div class="line">                <span class="keywordflow">return</span> VA_RSLT_FAIL;</div>
+<div class="line">                <span class="comment">// Return error if NLU init fails</span></div>
+<div class="line">                <span class="keywordflow">return</span> result; </div>
 <div class="line">            }</div>
-<div class="line">            va_state = VA_RUN_WWD;</div>
+<div class="line">            detection_state = ST_RUN_WWD; <span class="comment">// Set state to run WWD</span></div>
 <div class="line">            <span class="keywordflow">break</span>;</div>
 <div class="line"> </div>
-<div class="line">        <span class="keywordflow">case</span> VA_MODE_WW_ONLY:</div>
-<div class="line">            result = <a class="code hl_function" href="group__wwd__functions.html#gaa6b9dba90d221f25d1c1d4d717218a32">mtb_wwd_init</a>(&amp;va_wwd_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
+<div class="line">        <span class="keywordflow">case</span> WW_ONLY:</div>
+<div class="line">            <span class="comment">// Initialize only WWD</span></div>
+<div class="line">            result = <a class="code hl_function" href="group__wwd__functions.html#gaa6b9dba90d221f25d1c1d4d717218a32">mtb_wwd_init</a>(&amp;wwd_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
 <div class="line">            <span class="keywordflow">if</span> (result != CY_WWD_RSLT_SUCCESS)</div>
 <div class="line">            {</div>
-<div class="line">                <span class="keywordflow">return</span> VA_RSLT_FAIL;</div>
+<div class="line">                <span class="comment">// Return error if WWD init fails</span></div>
+<div class="line">                <span class="keywordflow">return</span> result;</div>
 <div class="line">            }</div>
-<div class="line">            va_state = VA_RUN_WWD;</div>
+<div class="line">            detection_state = ST_RUN_WWD;</div>
 <div class="line">            <span class="keywordflow">break</span>;</div>
 <div class="line"> </div>
-<div class="line">        <span class="keywordflow">case</span> VA_MODE_CMD_ONLY:</div>
-<div class="line">            result = <a class="code hl_function" href="group__nlu__functions.html#gabfa8cbde6d1c66eb381b0e7f18c0c6f2">mtb_nlu_init</a>(&amp;va_nlu_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
+<div class="line">        <span class="keywordflow">case</span> CMD_ONLY:</div>
+<div class="line">            <span class="comment">// Initialize only NLU</span></div>
+<div class="line">            result = <a class="code hl_function" href="group__nlu__functions.html#gabfa8cbde6d1c66eb381b0e7f18c0c6f2">mtb_nlu_init</a>(&amp;nlu_obj, <a class="code hl_define" href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a>(PROJECT_PREFIX)[0]);</div>
 <div class="line">            <span class="keywordflow">if</span> (result != CY_NLU_RSLT_SUCCESS)</div>
 <div class="line">            {</div>
-<div class="line">                <span class="keywordflow">return</span> VA_RSLT_FAIL;</div>
+<div class="line">                <span class="comment">// Return error if NLU init fails</span></div>
+<div class="line">                <span class="keywordflow">return</span> result;</div>
 <div class="line">            }</div>
-<div class="line">            va_state = VA_RUN_CMD;</div>
+<div class="line">            detection_state = ST_RUN_NLU;</div>
 <div class="line">            <span class="keywordflow">break</span>;</div>
 <div class="line"> </div>
 <div class="line">        <span class="keywordflow">default</span>:</div>
-<div class="line">            <span class="keywordflow">return</span> VA_RSLT_INVALID_ARGUMENT;</div>
+<div class="line">            <span class="comment">// Invalid mode</span></div>
+<div class="line">            <span class="keywordflow">return</span> -1; </div>
 <div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordflow">return</span> VA_RSLT_SUCCESS;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__nlu__functions_html_gabfa8cbde6d1c66eb381b0e7f18c0c6f2"><div class="ttname"><a href="group__nlu__functions.html#gabfa8cbde6d1c66eb381b0e7f18c0c6f2">mtb_nlu_init</a></div><div class="ttdeci">cy_rslt_t mtb_nlu_init(mtb_nlu_t *nlu_obj, mtb_wwd_nlu_config_t *config_obj)</div><div class="ttdoc">Initializes NLU detection.</div></div>
 <div class="ttc" id="agroup__va__common__macros_html_ga94b380b9e711c62bd3a87e93305a659c"><div class="ttname"><a href="group__va__common__macros.html#ga94b380b9e711c62bd3a87e93305a659c">MTB_WWD_NLU_CONFIG_STRUCT</a></div><div class="ttdeci">#define MTB_WWD_NLU_CONFIG_STRUCT(name)</div><div class="ttdoc">Macro to generate WWD NLU config struct name.</div><div class="ttdef"><b>Definition</b> mtb_wwd_nlu_common.h:147</div></div>
 <div class="ttc" id="agroup__wwd__functions_html_gaa6b9dba90d221f25d1c1d4d717218a32"><div class="ttname"><a href="group__wwd__functions.html#gaa6b9dba90d221f25d1c1d4d717218a32">mtb_wwd_init</a></div><div class="ttdeci">cy_rslt_t mtb_wwd_init(mtb_wwd_t *wwd_obj, mtb_wwd_nlu_config_t *config_obj)</div><div class="ttdoc">Initializes wake word detection.</div></div>
-<div class="ttc" id="astructmtb__nlu__t_html"><div class="ttname"><a href="structmtb__nlu__t.html">mtb_nlu_t</a></div><div class="ttdoc">Main NLU object structure.</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:238</div></div>
+<div class="ttc" id="astructmtb__nlu__t_html"><div class="ttname"><a href="structmtb__nlu__t.html">mtb_nlu_t</a></div><div class="ttdoc">Main NLU object structure.</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:232</div></div>
 <div class="ttc" id="astructmtb__wwd__t_html"><div class="ttname"><a href="structmtb__wwd__t.html">mtb_wwd_t</a></div><div class="ttdoc">Main WWD object structure.</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:171</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="snip2"></a>
 Code Snippet 2: Feed audio data to WWD and NLU middleware</h2>
-<p>This code snippet demonstrates how to feed audio data: </p><div class="fragment"><div class="line"><span class="comment">/* Event definitions */</span></div>
-<div class="line"><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
-<div class="line">{</div>
-<div class="line">    VA_NO_EVENT = 0,                 <span class="comment">/* No event detected */</span></div>
-<div class="line">    VA_EVENT_WW_DETECTED = 1,        <span class="comment">/* Wake word detected */</span></div>
-<div class="line">    VA_EVENT_WW_NOT_DETECTED = 2,    <span class="comment">/* Wake word not detected */</span></div>
-<div class="line">    VA_EVENT_CMD_DETECTED = 3,       <span class="comment">/* Command detected */</span></div>
-<div class="line">    VA_EVENT_CMD_TIMEOUT = 4,        <span class="comment">/* Command detection timeout */</span></div>
-<div class="line">    VA_EVENT_CMD_SILENCE_TIMEOUT = 5,<span class="comment">/* Command silence timeout */</span></div>
-<div class="line">} va_event_t;</div>
+<p>This code snippet demonstrates how to feed audio data: </p><div class="fragment"><div class="line"> * <span class="comment">// Event definitions</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">/* Process the audio data and detect the wake word or command. */</span></div>
-<div class="line">va_rslt_t voice_assistant_process(int16_t *audio_frame, va_event_t *event, va_data_t *va_data)</div>
+<div class="line"><span class="preprocessor">#define NO_EVENT               0 </span><span class="comment">// No event detected</span></div>
+<div class="line"><span class="preprocessor">#define EVENT_WW_DETECTED      1 </span><span class="comment">// Wake word detected</span></div>
+<div class="line"><span class="preprocessor">#define EVENT_WW_NOT_DETECTED  2 </span><span class="comment">// Wake word not detected</span></div>
+<div class="line"><span class="preprocessor">#define EVENT_CMD_DETECTED     3 </span><span class="comment">// Command detected</span></div>
+<div class="line"><span class="preprocessor">#define EVENT_CMD_TIMEOUT      4 </span><span class="comment">// Command detection timeout</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// NLU variable array initialization</span></div>
+<div class="line"><a class="code hl_struct" href="structmtb__nlu__variable__t.html">mtb_nlu_variable_t</a> variable[4] = {0};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Process incoming audio frame for wake word or command detection</span></div>
+<div class="line">int8_t process_audio(int16_t *audio_frame, uint8_t *event, <a class="code hl_struct" href="structmtb__nlu__variable__t.html">mtb_nlu_variable_t</a> *variable, uint8_t *intent_index, uint8_t *num_var)</div>
 <div class="line">{</div>
+<div class="line">    <span class="comment">// Local result and state variables</span></div>
 <div class="line">    cy_rslt_t result;</div>
 <div class="line">    <a class="code hl_enumeration" href="group__wwd__enums.html#ga8107ef18cc6329856c3b1e6aff836e9d">mtb_wwd_state_t</a> wwd_state;</div>
 <div class="line">    <a class="code hl_enumeration" href="group__nlu__enums.html#gaaa51ba4a764355cf76978a9045f7ed28">mtb_nlu_state_t</a> nlu_state;</div>
-<div class="line">    <a class="code hl_struct" href="structmtb__nlu__variable__t.html">mtb_nlu_variable_t</a> variable[4] = {0};</div>
 <div class="line">    </div>
-<div class="line">    <span class="keywordflow">if</span> ((event == NULL) || (audio_frame == NULL))</div>
+<div class="line">    <span class="comment">// Null check for audio input</span></div>
+<div class="line">    <span class="keywordflow">if</span> ((audio_frame == NULL)</div>
 <div class="line">    {</div>
-<div class="line">        <span class="keywordflow">return</span> VA_RSLT_INVALID_ARGUMENT;</div>
+<div class="line">        <span class="keywordflow">return</span> -1;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    <span class="comment">/* Check if the current VA state is WWD */</span></div>
-<div class="line">    <span class="keywordflow">if</span> (va_state == VA_RUN_WWD)</div>
+<div class="line">    <span class="comment">// Check if the current detection state is WWD</span></div>
+<div class="line">    <span class="keywordflow">if</span> (detection_state == RUN_WWD)</div>
 <div class="line">    {</div>
-<div class="line">        <span class="comment">/* Run the wake-word detection process */</span></div>
-<div class="line">        result = <a class="code hl_function" href="group__wwd__functions.html#ga8f0b86e160af8aa5b0340d760de43a3c">mtb_wwd_process</a>(&amp;va_wwd_obj, audio_frame, &amp;wwd_state);</div>
+<div class="line">        <span class="comment">// Run the wake-word detection process</span></div>
+<div class="line">        result = <a class="code hl_function" href="group__wwd__functions.html#ga8f0b86e160af8aa5b0340d760de43a3c">mtb_wwd_process</a>(&amp;wwd_obj, audio_frame, &amp;wwd_state);</div>
 <div class="line"> </div>
-<div class="line">        <span class="keywordflow">if</span> (result == CY_WWD_RSLT_LICENSE_ERROR)</div>
+<div class="line">        <span class="comment">// Return error if WWD processing fails</span></div>
+<div class="line">        <span class="keywordflow">if</span> (result != CY_WWD_RSLT_SUCCESS)</div>
 <div class="line">        {</div>
-<div class="line">            <span class="keywordflow">return</span> VA_RSLT_LICENSE_ERROR;</div>
-<div class="line">        } </div>
-<div class="line">        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (result != CY_WWD_RSLT_SUCCESS)</div>
-<div class="line">        {</div>
-<div class="line">            <span class="keywordflow">return</span> VA_RSLT_FAIL;</div>
+<div class="line">            <span class="keywordflow">return</span> result;</div>
 <div class="line">        }</div>
 <div class="line"> </div>
-<div class="line">        <span class="comment">/* Check if the wake-word was detected */</span></div>
+<div class="line">        <span class="comment">// Wake word detected</span></div>
 <div class="line">        <span class="keywordflow">if</span> (wwd_state == CY_WWD_DETECTED)</div>
 <div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_EVENT_WW_DETECTED;</div>
+<div class="line">            *<span class="keyword">event</span> = EVENT_WW_DETECTED;</div>
 <div class="line"> </div>
-<div class="line">            <span class="comment">/* Change state to detect command */</span></div>
-<div class="line">            <span class="keywordflow">if</span> (va_mode != VA_MODE_WW_ONLY)</div>
+<div class="line">            <span class="comment">// Transition to command detection if applicable</span></div>
+<div class="line">            <span class="keywordflow">if</span> (detection_mode != WW_ONLY)</div>
 <div class="line">            {</div>
-<div class="line">                va_state = VA_RUN_CMD;</div>
+<div class="line">                detection_state = RUN_CMD;</div>
 <div class="line">            }</div>
 <div class="line">        }</div>
+<div class="line">        <span class="comment">// Wake word not detected</span></div>
 <div class="line">        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (wwd_state == CY_WWD_NOT_DETECTED)</div>
 <div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_EVENT_WW_NOT_DETECTED;</div>
+<div class="line">            *<span class="keyword">event</span> = EVENT_WW_NOT_DETECTED;</div>
 <div class="line">        }</div>
+<div class="line">        <span class="comment">// No relevant event</span></div>
 <div class="line">        <span class="keywordflow">else</span></div>
 <div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_NO_EVENT;</div>
+<div class="line">            *<span class="keyword">event</span> = NO_EVENT;</div>
 <div class="line">        }</div>
 <div class="line">    }</div>
-<div class="line">    <span class="comment">/* Check if the current VA state is CMD */</span></div>
-<div class="line">    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (va_state == VA_RUN_CMD)</div>
+<div class="line">    <span class="comment">// Check if the current detection state is CMD</span></div>
+<div class="line">    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (detection_state == RUN_CMD)</div>
 <div class="line">    {</div>
-<div class="line">        <span class="keywordflow">if</span> (va_data == NULL)</div>
+<div class="line">        <span class="comment">// Null check for command data (fix needed if &#39;data&#39; is undefined)</span></div>
+<div class="line">        <span class="keywordflow">if</span> (data == NULL)</div>
 <div class="line">        {</div>
-<div class="line">            <span class="keywordflow">return</span> VA_RSLT_INVALID_ARGUMENT;</div>
+<div class="line">            <span class="keywordflow">return</span> -1;</div>
 <div class="line">        }</div>
 <div class="line"> </div>
-<div class="line">        <span class="comment">/* Run the command detection process */</span></div>
-<div class="line">        result = <a class="code hl_function" href="group__nlu__functions.html#gabc5e2add2235dadc564238b64cd41f54">mtb_nlu_process</a>(&amp;va_nlu_obj, audio_frame, &amp;nlu_state, &amp;va_data-&gt;intent_index, variable, &amp;va_data-&gt;num_var);</div>
+<div class="line">        <span class="comment">// Run the command detection process</span></div>
+<div class="line">        result = <a class="code hl_function" href="group__nlu__functions.html#gabc5e2add2235dadc564238b64cd41f54">mtb_nlu_process</a>(&amp;va_nlu_obj, audio_frame, &amp;nlu_state, &amp;intent_index, variable, &amp;num_var);</div>
 <div class="line"> </div>
-<div class="line">        <span class="keywordflow">if</span> (result == CY_NLU_RSLT_LICENSE_ERROR)</div>
-<div class="line">        {</div>
-<div class="line">            <span class="keywordflow">return</span> VA_RSLT_LICENSE_ERROR;</div>
-<div class="line">        }</div>
-<div class="line"> </div>
-<div class="line">        <span class="comment">/* Check if a command was detected */</span></div>
+<div class="line">        <span class="comment">// Command successfully detected</span></div>
 <div class="line">        <span class="keywordflow">if</span> (nlu_state == CY_NLU_DETECTED)</div>
 <div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_EVENT_CMD_DETECTED;</div>
+<div class="line">            *<span class="keyword">event</span> = EVENT_CMD_DETECTED;</div>
 <div class="line"> </div>
-<div class="line">            <span class="keywordflow">if</span> (va_mode == VA_MODE_WW_SINGLE_CMD)</div>
+<div class="line">            <span class="comment">// Reset to WWD state if single command mode</span></div>
+<div class="line">            <span class="keywordflow">if</span> (detection_mode == WW_SINGLE_CMD)</div>
 <div class="line">            {</div>
-<div class="line">                va_state = VA_RUN_WWD;</div>
-<div class="line">            }</div>
-<div class="line">            </div>
-<div class="line">            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; va_data-&gt;num_var; i++)</div>
-<div class="line">            {</div>
-<div class="line">                va_data-&gt;variable[i].value = variable[i].<a class="code hl_variable" href="structmtb__nlu__variable__t.html#a7c30689c16cfdc19cbeaeedc085aeb66">value</a>;</div>
-<div class="line">                va_data-&gt;variable[i].unit_idx = variable[i].<a class="code hl_variable" href="structmtb__nlu__variable__t.html#a625ce1f15db8545974ed69c6b67d4c87">unit_idx</a>;</div>
+<div class="line">                detection_state = RUN_WWD;</div>
 <div class="line">            }</div>
 <div class="line">        }</div>
+<div class="line">        <span class="comment">// Command timeout occurred</span></div>
 <div class="line">        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (result == CY_NLU_RSLT_COMMAND_TIMEOUT)</div>
 <div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_EVENT_CMD_TIMEOUT;</div>
-<div class="line">            <span class="keywordflow">if</span> (va_mode != VA_MODE_CMD_ONLY)</div>
+<div class="line">            *<span class="keyword">event</span> = EVENT_CMD_TIMEOUT;</div>
+<div class="line"> </div>
+<div class="line">            <span class="comment">// Return to WWD if not in CMD_ONLY mode</span></div>
+<div class="line">            <span class="keywordflow">if</span> (detection_mode != CMD_ONLY)</div>
 <div class="line">            {</div>
-<div class="line">                va_state = VA_RUN_WWD;</div>
+<div class="line">                detection_state = RUN_WWD;</div>
 <div class="line">            }</div>
 <div class="line">        }</div>
-<div class="line">        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (result == CY_NLU_RSLT_PRE_SILENCE_TIMEOUT)</div>
-<div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_EVENT_CMD_SILENCE_TIMEOUT;</div>
-<div class="line">            <span class="keywordflow">if</span> ((va_mode != VA_MODE_CMD_ONLY) &amp;&amp; (va_mode != VA_MODE_WW_MULTI_CMD))</div>
-<div class="line">            {</div>
-<div class="line">                va_state = VA_RUN_WWD;</div>
-<div class="line">            }</div>
-<div class="line">        }</div>
+<div class="line">        <span class="comment">// No relevant event</span></div>
 <div class="line">        <span class="keywordflow">else</span></div>
 <div class="line">        {</div>
-<div class="line">            *<span class="keyword">event</span> = VA_NO_EVENT;</div>
+<div class="line">            *<span class="keyword">event</span> = NO_EVENT;</div>
 <div class="line">        }</div>
 <div class="line">    }</div>
-<div class="line">    </div>
-<div class="line">    <span class="keywordflow">return</span> VA_RSLT_SUCCESS;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Successful processing</span></div>
+<div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__nlu__enums_html_gaaa51ba4a764355cf76978a9045f7ed28"><div class="ttname"><a href="group__nlu__enums.html#gaaa51ba4a764355cf76978a9045f7ed28">mtb_nlu_state_t</a></div><div class="ttdeci">mtb_nlu_state_t</div><div class="ttdoc">NLU detection state.</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:187</div></div>
+<div class="ttc" id="agroup__nlu__enums_html_gaaa51ba4a764355cf76978a9045f7ed28"><div class="ttname"><a href="group__nlu__enums.html#gaaa51ba4a764355cf76978a9045f7ed28">mtb_nlu_state_t</a></div><div class="ttdeci">mtb_nlu_state_t</div><div class="ttdoc">NLU detection state.</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:181</div></div>
 <div class="ttc" id="agroup__nlu__functions_html_gabc5e2add2235dadc564238b64cd41f54"><div class="ttname"><a href="group__nlu__functions.html#gabc5e2add2235dadc564238b64cd41f54">mtb_nlu_process</a></div><div class="ttdeci">cy_rslt_t mtb_nlu_process(mtb_nlu_t *nlu_obj, int16_t *mic_frame, mtb_nlu_state_t *nlu_state, int *intent_index, mtb_nlu_variable_t *variable_values, int *var_size)</div><div class="ttdoc">Processes mic data for NLU detection.</div></div>
 <div class="ttc" id="agroup__wwd__enums_html_ga8107ef18cc6329856c3b1e6aff836e9d"><div class="ttname"><a href="group__wwd__enums.html#ga8107ef18cc6329856c3b1e6aff836e9d">mtb_wwd_state_t</a></div><div class="ttdeci">mtb_wwd_state_t</div><div class="ttdoc">WWD detection state.</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:119</div></div>
 <div class="ttc" id="agroup__wwd__functions_html_ga8f0b86e160af8aa5b0340d760de43a3c"><div class="ttname"><a href="group__wwd__functions.html#ga8f0b86e160af8aa5b0340d760de43a3c">mtb_wwd_process</a></div><div class="ttdeci">cy_rslt_t mtb_wwd_process(mtb_wwd_t *wwd_obj, int16_t *mic_frame, mtb_wwd_state_t *ww_state)</div><div class="ttdoc">Processes mic data for wake word detection.</div></div>
-<div class="ttc" id="astructmtb__nlu__variable__t_html"><div class="ttname"><a href="structmtb__nlu__variable__t.html">mtb_nlu_variable_t</a></div><div class="ttdoc">Structure for NLU variable value and its unit index.</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:218</div></div>
-<div class="ttc" id="astructmtb__nlu__variable__t_html_a625ce1f15db8545974ed69c6b67d4c87"><div class="ttname"><a href="structmtb__nlu__variable__t.html#a625ce1f15db8545974ed69c6b67d4c87">mtb_nlu_variable_t::unit_idx</a></div><div class="ttdeci">int unit_idx</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:220</div></div>
-<div class="ttc" id="astructmtb__nlu__variable__t_html_a7c30689c16cfdc19cbeaeedc085aeb66"><div class="ttname"><a href="structmtb__nlu__variable__t.html#a7c30689c16cfdc19cbeaeedc085aeb66">mtb_nlu_variable_t::value</a></div><div class="ttdeci">int value</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:219</div></div>
+<div class="ttc" id="astructmtb__nlu__variable__t_html"><div class="ttname"><a href="structmtb__nlu__variable__t.html">mtb_nlu_variable_t</a></div><div class="ttdoc">Structure for NLU variable value and its unit index.</div><div class="ttdef"><b>Definition</b> mtb_nlu.h:212</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="snip3"></a>
 Code Snippet 3: How to get detected command string</h2>
-<p>This code snippet demonstrates how get detected command string: </p><div class="fragment"><div class="line"><span class="comment">/* Get the command string detected by the voice-assistant. */</span></div>
-<div class="line">va_rslt_t voice_assistant_get_command(<span class="keywordtype">char</span> *text)</div>
+<p>This code snippet demonstrates how get detected command string: </p><div class="fragment"><div class="line"><span class="comment">// Get the recognized command as a string</span></div>
+<div class="line">int8_t get_command_string(<span class="keywordtype">char</span> *text)</div>
 <div class="line">{</div>
+<div class="line">    <span class="comment">// Variable to hold the result of NLU API</span></div>
 <div class="line">    cy_rslt_t result;</div>
 <div class="line"> </div>
+<div class="line">    <span class="comment">// Check for NULL input pointer</span></div>
 <div class="line">    <span class="keywordflow">if</span> (text == NULL)</div>
 <div class="line">    {</div>
-<div class="line">        <span class="keywordflow">return</span> VA_RSLT_INVALID_ARGUMENT;</div>
+<div class="line">        <span class="keywordflow">return</span> -1; <span class="comment">// Return error if input is invalid</span></div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    result = <a class="code hl_function" href="group__nlu__functions.html#gaa5432977c3c51ae3fc30279f0ca9ac33">mtb_nlu_get_command</a>(&amp;va_nlu_obj, text);</div>
+<div class="line">    <span class="comment">// Retrieve the command text from NLU object</span></div>
+<div class="line">    result = <a class="code hl_function" href="group__nlu__functions.html#gaa5432977c3c51ae3fc30279f0ca9ac33">mtb_nlu_get_command</a>(&amp;nlu_obj, text);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Return the result of the operation</span></div>
 <div class="line">    <span class="keywordflow">return</span> result;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__nlu__functions_html_gaa5432977c3c51ae3fc30279f0ca9ac33"><div class="ttname"><a href="group__nlu__functions.html#gaa5432977c3c51ae3fc30279f0ca9ac33">mtb_nlu_get_command</a></div><div class="ttdeci">cy_rslt_t mtb_nlu_get_command(mtb_nlu_t *nlu_obj, char *commandtext)</div><div class="ttdoc">Retrieves NLU detection data as a text string.</div></div>

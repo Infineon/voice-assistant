@@ -17,6 +17,9 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen_style.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -31,6 +34,18 @@
    <div id="projectname">Wake word detection (WWD) and Natural language understanding (NLU) middleware library
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -43,15 +58,6 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 <script type="text/javascript">
 $(function() { codefold.init(); });
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','Search',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -201,22 +207,26 @@ $(function(){initNavTree('mtb__wwd_8h_source.html','',''); });
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno"><a class="line" href="group__wwd__functions.html#ga8f0b86e160af8aa5b0340d760de43a3c">  259</a></span>cy_rslt_t <a class="code hl_function" href="group__wwd__functions.html#ga8f0b86e160af8aa5b0340d760de43a3c">mtb_wwd_process</a>(<a class="code hl_struct" href="structmtb__wwd__t.html">mtb_wwd_t</a> *wwd_obj, int16_t *mic_frame,</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>                          <a class="code hl_enumeration" href="group__wwd__enums.html#ga8107ef18cc6329856c3b1e6aff836e9d">mtb_wwd_state_t</a> *ww_state);</div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="preprocessor">#if defined(__cplusplus)</span></div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>}</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="preprocessor">#endif </span><span class="comment">/* VA_INC_MTB_WWD_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="group__wwd__functions.html#ga6c55cf471f444fa72a7f4aea92e05b24">  281</a></span>cy_rslt_t <a class="code hl_function" href="group__wwd__functions.html#ga6c55cf471f444fa72a7f4aea92e05b24">mtb_wwd_reset_state</a>(<a class="code hl_struct" href="structmtb__wwd__t.html">mtb_wwd_t</a> *wwd_obj,</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>                              <a class="code hl_struct" href="structmtb__wwd__nlu__config__t.html">mtb_wwd_nlu_config_t</a> *config_obj);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="preprocessor">#if defined(__cplusplus)</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>}</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="preprocessor">#endif </span><span class="comment">/* VA_INC_MTB_WWD_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="agroup__wwd__enums_html_ga1ff8a0e3b77f4f2ea91bf488227b02f9"><div class="ttname"><a href="group__wwd__enums.html#ga1ff8a0e3b77f4f2ea91bf488227b02f9">mtb_wwd_rslt_t</a></div><div class="ttdeci">mtb_wwd_rslt_t</div><div class="ttdoc">Result codes for WWD operations.</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:101</div></div>
 <div class="ttc" id="agroup__wwd__enums_html_ga8107ef18cc6329856c3b1e6aff836e9d"><div class="ttname"><a href="group__wwd__enums.html#ga8107ef18cc6329856c3b1e6aff836e9d">mtb_wwd_state_t</a></div><div class="ttdeci">mtb_wwd_state_t</div><div class="ttdoc">WWD detection state.</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:119</div></div>
 <div class="ttc" id="agroup__wwd__functions_html_ga586cb53f165572f3cb9e4a65d33fea48"><div class="ttname"><a href="group__wwd__functions.html#ga586cb53f165572f3cb9e4a65d33fea48">mtb_wwd_deinit</a></div><div class="ttdeci">cy_rslt_t mtb_wwd_deinit(mtb_wwd_t *wwd_obj)</div><div class="ttdoc">Deinitializes wake word detection.</div></div>
+<div class="ttc" id="agroup__wwd__functions_html_ga6c55cf471f444fa72a7f4aea92e05b24"><div class="ttname"><a href="group__wwd__functions.html#ga6c55cf471f444fa72a7f4aea92e05b24">mtb_wwd_reset_state</a></div><div class="ttdeci">cy_rslt_t mtb_wwd_reset_state(mtb_wwd_t *wwd_obj, mtb_wwd_nlu_config_t *config_obj)</div><div class="ttdoc">Resets wake word detection.</div></div>
 <div class="ttc" id="agroup__wwd__functions_html_ga8f0b86e160af8aa5b0340d760de43a3c"><div class="ttname"><a href="group__wwd__functions.html#ga8f0b86e160af8aa5b0340d760de43a3c">mtb_wwd_process</a></div><div class="ttdeci">cy_rslt_t mtb_wwd_process(mtb_wwd_t *wwd_obj, int16_t *mic_frame, mtb_wwd_state_t *ww_state)</div><div class="ttdoc">Processes mic data for wake word detection.</div></div>
 <div class="ttc" id="agroup__wwd__functions_html_gaa6b9dba90d221f25d1c1d4d717218a32"><div class="ttname"><a href="group__wwd__functions.html#gaa6b9dba90d221f25d1c1d4d717218a32">mtb_wwd_init</a></div><div class="ttdeci">cy_rslt_t mtb_wwd_init(mtb_wwd_t *wwd_obj, mtb_wwd_nlu_config_t *config_obj)</div><div class="ttdoc">Initializes wake word detection.</div></div>
 <div class="ttc" id="astructmtb__va__common__t_html"><div class="ttname"><a href="structmtb__va__common__t.html">mtb_va_common_t</a></div><div class="ttdoc">Common structure for WWD/NLU processing which encapsulates speech-related containers.</div><div class="ttdef"><b>Definition</b> mtb_wwd_nlu_common.h:304</div></div>
 <div class="ttc" id="astructmtb__wwd__detection__data__t_html"><div class="ttname"><a href="structmtb__wwd__detection__data__t.html">mtb_wwd_detection_data_t</a></div><div class="ttdoc">Structure for WWD detection data.</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:147</div></div>
 <div class="ttc" id="astructmtb__wwd__detection__data__t_html_aae7ce29e5b2a5383fb6f7e4aa02c23d2"><div class="ttname"><a href="structmtb__wwd__detection__data__t.html#aae7ce29e5b2a5383fb6f7e4aa02c23d2">mtb_wwd_detection_data_t::ww_index</a></div><div class="ttdeci">int ww_index</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:148</div></div>
 <div class="ttc" id="astructmtb__wwd__detection__data__t_html_acedf23e204235773a88d769595d789b9"><div class="ttname"><a href="structmtb__wwd__detection__data__t.html#acedf23e204235773a88d769595d789b9">mtb_wwd_detection_data_t::ww_text</a></div><div class="ttdeci">unsigned char * ww_text</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:149</div></div>
-<div class="ttc" id="astructmtb__wwd__nlu__config__t_html"><div class="ttname"><a href="structmtb__wwd__nlu__config__t.html">mtb_wwd_nlu_config_t</a></div><div class="ttdoc">WWD/NLU configuration structure.</div><div class="ttdef"><b>Definition</b> mtb_wwd_nlu_common.h:478</div></div>
+<div class="ttc" id="astructmtb__wwd__nlu__config__t_html"><div class="ttname"><a href="structmtb__wwd__nlu__config__t.html">mtb_wwd_nlu_config_t</a></div><div class="ttdoc">WWD/NLU configuration structure.</div><div class="ttdef"><b>Definition</b> mtb_wwd_nlu_common.h:481</div></div>
 <div class="ttc" id="astructmtb__wwd__t_html"><div class="ttname"><a href="structmtb__wwd__t.html">mtb_wwd_t</a></div><div class="ttdoc">Main WWD object structure.</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:171</div></div>
 <div class="ttc" id="astructmtb__wwd__t_html_a7f20f52902b360635fd69aa95c94ebc2"><div class="ttname"><a href="structmtb__wwd__t.html#a7f20f52902b360635fd69aa95c94ebc2">mtb_wwd_t::feature_buf_cnt</a></div><div class="ttdeci">int32_t feature_buf_cnt</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:177</div></div>
 <div class="ttc" id="astructmtb__wwd__t_html_a876e958f51cf748f7a96bbeca082d9e2"><div class="ttname"><a href="structmtb__wwd__t.html#a876e958f51cf748f7a96bbeca082d9e2">mtb_wwd_t::sodtrigcnt</a></div><div class="ttdeci">int sodtrigcnt</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:175</div></div>
@@ -224,7 +234,7 @@ $(function(){initNavTree('mtb__wwd_8h_source.html','',''); });
 <div class="ttc" id="astructmtb__wwd__t_html_aa8df6ea259ab80df7c6520e76d9c5961"><div class="ttname"><a href="structmtb__wwd__t.html#aa8df6ea259ab80df7c6520e76d9c5961">mtb_wwd_t::wwd_state</a></div><div class="ttdeci">mtb_wwd_state_t wwd_state</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:172</div></div>
 <div class="ttc" id="astructmtb__wwd__t_html_ac34eb7a14897d62938865a21699edc89"><div class="ttname"><a href="structmtb__wwd__t.html#ac34eb7a14897d62938865a21699edc89">mtb_wwd_t::wwd_result</a></div><div class="ttdeci">int32_t wwd_result</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:176</div></div>
 <div class="ttc" id="astructmtb__wwd__t_html_ac45bc4440d7255b1822e2b6f80ea1bb1"><div class="ttname"><a href="structmtb__wwd__t.html#ac45bc4440d7255b1822e2b6f80ea1bb1">mtb_wwd_t::callback</a></div><div class="ttdeci">mtn_wwd_nlu_callback_setting_t callback</div><div class="ttdef"><b>Definition</b> mtb_wwd.h:173</div></div>
-<div class="ttc" id="astructmtn__wwd__nlu__callback__setting__t_html"><div class="ttname"><a href="structmtn__wwd__nlu__callback__setting__t.html">mtn_wwd_nlu_callback_setting_t</a></div><div class="ttdoc">Callback setting structure for WWD/NLU.</div><div class="ttdef"><b>Definition</b> mtb_wwd_nlu_common.h:365</div></div>
+<div class="ttc" id="astructmtn__wwd__nlu__callback__setting__t_html"><div class="ttname"><a href="structmtn__wwd__nlu__callback__setting__t.html">mtn_wwd_nlu_callback_setting_t</a></div><div class="ttdoc">Callback setting structure for WWD/NLU.</div><div class="ttdef"><b>Definition</b> mtb_wwd_nlu_common.h:368</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

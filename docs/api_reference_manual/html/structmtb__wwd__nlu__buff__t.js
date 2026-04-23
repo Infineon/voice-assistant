@@ -10,5 +10,6 @@ var structmtb__wwd__nlu__buff__t =
     [ "features", "structmtb__wwd__nlu__buff__t.html#adf6ba92dd3b30a05af875b811f1491ca", null ],
     [ "WWD_DetectEvent", "structmtb__wwd__nlu__buff__t.html#a411110f65366a81f62d4f053ff8f98ff", null ],
     [ "nlu_timer", "structmtb__wwd__nlu__buff__t.html#a7d2d3878d826360569f2e5f5a0e2dc55", null ],
-    [ "va_common_obj", "structmtb__wwd__nlu__buff__t.html#af0c322f39be900c3a8f228f3c4165c6b", null ]
+    [ "va_common_obj", "structmtb__wwd__nlu__buff__t.html#af0c322f39be900c3a8f228f3c4165c6b", null ],
+    [ "is_initialized", "structmtb__wwd__nlu__buff__t.html#a7f35c73ffef89a1fbbbf7178efff4d97", null ]
 ];

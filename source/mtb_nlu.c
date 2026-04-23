@@ -607,6 +607,37 @@ cy_rslt_t mtb_nlu_process(mtb_nlu_t *nlu_obj, int16_t *mic_frame,
     return MTB_VA_RSLT_SUCCESS;
 }
 
+cy_rslt_t mtb_nlu_reset_state(mtb_nlu_t *nlu_obj,
+                              mtb_wwd_nlu_config_t *config_obj)
+{
+    uint32_t error_code = 0;
+
+    /* Validate parameters */
+    if (NULL == config_obj)
+        return MTB_VA_RSLT_INVALID_PARAM;
+
+    CY_VA_PRINTF_TRACE("Reset NLU called\r\n");
+
+    error_code = ifx_reset_dfcmd(dfcmd_obj, -1);
+    if (error_code != IFX_SP_ENH_SUCCESS)
+    {
+        CY_VA_PRINTF_TRACE("Reset DFCMD NLU failed: %lu\r\n", error_code);
+        return MTB_VA_RSLT_IFX_RESET_ERROR;
+    }
+
+    error_code = ifx_reset_itsi_nlu(config_obj);
+    if (error_code != MTB_VA_RSLT_SUCCESS)
+    {
+        CY_VA_PRINTF_TRACE("Reset ITSI NLU failed: %lu\r\n", error_code);
+        return error_code;
+    }
+
+    /* Reset the command timeout timer so the next detection cycle starts
+     * fresh without inheriting a partially elapsed or expired countdown. */
+    va_timer_reset(&wwd_nlu_buff->nlu_timer);
+    return MTB_VA_RSLT_SUCCESS;
+}
+
 cy_rslt_t mtb_nlu_get_command(mtb_nlu_t *nlu_obj, char *commandtext)
 {
     /* Validate parameter */

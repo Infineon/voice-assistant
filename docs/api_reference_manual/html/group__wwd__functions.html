@@ -17,6 +17,9 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen_style.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -31,6 +34,18 @@
    <div id="projectname">Wake word detection (WWD) and Natural language understanding (NLU) middleware library
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -43,15 +58,6 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 <script type="text/javascript">
 $(function() { codefold.init(); });
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','Search',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -90,8 +96,6 @@ $(function(){initNavTree('group__wwd__functions.html','',''); });
 </div>
 
 <div class="header">
-  <div class="summary">
-<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">WWD Functions <div class="ingroups"><a class="el" href="group__wwd__api.html">Wake Word Detection (WWD) API</a></div></div></div>
 </div><!--header-->
 <div class="contents">
@@ -107,6 +111,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga586cb53f165572f3cb9e4a65d33fea48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deinitializes wake word detection.  <br /></td></tr>
 <tr class="memitem:ga8f0b86e160af8aa5b0340d760de43a3c" id="r_ga8f0b86e160af8aa5b0340d760de43a3c"><td class="memItemLeft" align="right" valign="top">cy_rslt_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8f0b86e160af8aa5b0340d760de43a3c">mtb_wwd_process</a> (<a class="el" href="structmtb__wwd__t.html">mtb_wwd_t</a> *wwd_obj, int16_t *mic_frame, <a class="el" href="group__wwd__enums.html#ga8107ef18cc6329856c3b1e6aff836e9d">mtb_wwd_state_t</a> *ww_state)</td></tr>
 <tr class="memdesc:ga8f0b86e160af8aa5b0340d760de43a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes mic data for wake word detection.  <br /></td></tr>
+<tr class="memitem:ga6c55cf471f444fa72a7f4aea92e05b24" id="r_ga6c55cf471f444fa72a7f4aea92e05b24"><td class="memItemLeft" align="right" valign="top">cy_rslt_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6c55cf471f444fa72a7f4aea92e05b24">mtb_wwd_reset_state</a> (<a class="el" href="structmtb__wwd__t.html">mtb_wwd_t</a> *wwd_obj, <a class="el" href="structmtb__wwd__nlu__config__t.html">mtb_wwd_nlu_config_t</a> *config_obj)</td></tr>
+<tr class="memdesc:ga6c55cf471f444fa72a7f4aea92e05b24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets wake word detection.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">General Description</h2>
 <p>Function prototypes for WWD middleware. </p>
@@ -144,7 +150,12 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success MTB_VA_RSLT_INVALID_PARAM - invalid parameters MTB_VA_RSLT_IFX_PARSE_ERROR - parameter parsing failed MTB_VA_RSLT_MEM_ALLOC_ERROR - memory allocation failed MTB_VA_RSLT_ML_INIT_ERROR - ML model initialization failed MTB_VA_RSLT_IFX_INIT_ERROR - IFX component initialization failed</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success<br>
+MTB_VA_RSLT_INVALID_PARAM - invalid parameters<br>
+MTB_VA_RSLT_IFX_PARSE_ERROR - parameter parsing failed<br>
+MTB_VA_RSLT_MEM_ALLOC_ERROR - memory allocation failed<br>
+MTB_VA_RSLT_ML_INIT_ERROR - ML model initialization failed<br>
+MTB_VA_RSLT_IFX_INIT_ERROR - IFX component initialization failed</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>NLU can borrow common audio processing objects from the shared buffer structure. </dd>
 <dd>
 This function must be called before <a class="el" href="#ga8f0b86e160af8aa5b0340d760de43a3c" title="Processes mic data for wake word detection.">mtb_wwd_process()</a>. </dd></dl>
@@ -174,7 +185,8 @@ This function must be called before <a class="el" href="#ga8f0b86e160af8aa5b0340
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success MTB_VA_RSLT_IFX_INTERNAL_ERROR - internal error during cleanup </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success<br>
+MTB_VA_RSLT_IFX_INTERNAL_ERROR - internal error during cleanup </dd></dl>
 
 </div>
 </div>
@@ -225,13 +237,62 @@ This function must be called before <a class="el" href="#ga8f0b86e160af8aa5b0340
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success MTB_VA_RSLT_INVALID_PARAM - invalid parameters MTB_VA_RSLT_LICENSE_ERROR - audio library license expired MTB_VA_RSLT_IFX_INTERNAL_ERROR - internal processing error MTB_VA_RSLT_IFX_WWD_ERROR - wake word detection error MTB_VA_RSLT_IFX_RESET_ERROR - DFWW reset error</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success<br>
+MTB_VA_RSLT_INVALID_PARAM - invalid parameters<br>
+MTB_VA_RSLT_LICENSE_ERROR - audio library license expired<br>
+MTB_VA_RSLT_IFX_INTERNAL_ERROR - internal processing error<br>
+MTB_VA_RSLT_IFX_WWD_ERROR - wake word detection error<br>
+MTB_VA_RSLT_IFX_RESET_ERROR - DFWW reset error</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>NLU timer is reset when SOD trigger count reaches FRAMES_HOP. </dd></dl>
+
+</div>
+</div>
+<a id="ga6c55cf471f444fa72a7f4aea92e05b24" name="ga6c55cf471f444fa72a7f4aea92e05b24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c55cf471f444fa72a7f4aea92e05b24">&#9670;&#160;</a></span>mtb_wwd_reset_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">cy_rslt_t mtb_wwd_reset_state </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structmtb__wwd__t.html">mtb_wwd_t</a> *</td>          <td class="paramname"><span class="paramname"><em>wwd_obj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structmtb__wwd__nlu__config__t.html">mtb_wwd_nlu_config_t</a> *</td>          <td class="paramname"><span class="paramname"><em>config_obj</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resets wake word detection. </p>
+<p>This function resets the Wake Word Detection module, clearing all internal states and buffers. It is used to reinitialize the WWD pipeline without fully deinitializing and reinitializing the module.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">wwd_obj</td><td>Pointer to WWD object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config_obj</td><td>Pointer to configuration structure. Only sod_params is accessed during reset. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>MTB_VA_RSLT_SUCCESS - success<br>
+MTB_VA_RSLT_INVALID_PARAM - invalid parameters<br>
+MTB_VA_RSLT_IFX_RESET_ERROR - DFWW reset error</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function can be called when restarting detection or after an error. </dd>
+<dd>
+The model is not reloaded, but all internal states are cleared. </dd></dl>
 
 </div>
 </div>
 </div><!-- contents -->
 </div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

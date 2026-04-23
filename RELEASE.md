@@ -5,6 +5,12 @@ Refer to [README.md](./README.md) for more details
 
 ## Change log
 
+### v2.1.0
+
+* Added WWD and NLU state reset methods
+* Updated memory management for single-mode NLU and WWD
+* Updated utility documentation
+
 ### v2.0.0
 
 * **API Changes:** Updated return types from `cy_rslt_t` to `uint32_t` and modified input structures

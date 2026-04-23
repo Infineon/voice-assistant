@@ -1,8 +1,7 @@
 var group__nlu__macros =
 [
-    [ "CY_NLU_SENSITIVITY_MIN", "group__nlu__macros.html#ga6659df64072c408ceaaa4c3c9d17d586", null ],
-    [ "CY_NLU_SENSITIVITY_MAX", "group__nlu__macros.html#ga71fa51804802011e9e3df735957fb72c", null ],
     [ "CY_NLU_NON_SPEECH_TIME_MIN", "group__nlu__macros.html#ga1f09b5e49c09a41bf5ff1a5b8b174c29", null ],
+    [ "CY_NLU_NON_SPEECH_TIME_DEFAULT", "group__nlu__macros.html#gaa1504c71e8291adcc5a8f735dcf7259b", null ],
     [ "CY_NLU_NON_SPEECH_TIME_MAX", "group__nlu__macros.html#gadb7e944fdecdd89af282b9b1d63604c8", null ],
     [ "CY_NLU_DURATION_FACTOR_MIN", "group__nlu__macros.html#ga59f72360f41bd2b033c5dea2e4655452", null ],
     [ "CY_NLU_DURATION_FACTOR_MAX", "group__nlu__macros.html#ga83f5cf78f116ae97184c29894d1a6b71", null ],
